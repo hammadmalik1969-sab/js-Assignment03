@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Reading Room</title>
+  <!-- Tailwind CDN for demo purposes -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-black min-h-screen flex items-center justify-center transition-colors duration-300">
+  <div class="text-center">
+    <p class="mb-6 text-lg">Welcome to the Reading Room</p>
+    <button id="toggleBtn"
+      class="px-6 py-3 rounded-md shadow font-semibold bg-slate-900 text-white focus:outline-none">
+      Turn Off Lights
+    </button>
+  </div>
+
+  <script>
+    // Grab the button and set initial state
+    const toggleBtn = document.getElementById('toggleBtn');
+    let isLightOn = true; // State variable: true = lights currently ON
+
+    toggleBtn.addEventListener('click', () => {
+      // Toggle body colors (JS does NOT set styles directly; it toggles Tailwind classes)
+      document.body.classList.toggle('bg-slate-900');
+      document.body.classList.toggle('text-white');
+      document.body.classList.toggle('bg-white');
+      document.body.classList.toggle('text-black');
+
+      // Also toggle button appearance so it remains visible in both modes
+      toggleBtn.classList.toggle('bg-slate-900');
+      toggleBtn.classList.toggle('text-white');
+      toggleBtn.classList.toggle('bg-slate-200');
+      toggleBtn.classList.toggle('text-slate-900');
+
+      // Flip the state variable and update the button text accordingly
+      isLightOn = !isLightOn;
+      toggleBtn.innerText = isLightOn ? 'Turn Off Lights' : 'Turn On Lights';
+    });
+  </script>
+</body>
+</html>
